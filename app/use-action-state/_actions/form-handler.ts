@@ -1,12 +1,12 @@
 'use server'
 
-import { dealSchema } from '@/utils/schemas'
+import { type Deal, dealSchema } from '@/utils/schemas'
 import { sleep } from '@/utils/sleep'
 import type { DealFormState, StringMap } from '@/utils/types'
 import { convertZodErrors } from '@/utils/zod'
 
 export async function formHandlerAction(
-  prevState: DealFormState,
+  _prevState: DealFormState,
   formData: FormData,
 ): Promise<DealFormState> {
   // more time to observe
@@ -23,7 +23,7 @@ export async function formHandlerAction(
   if (!validated.success) {
     return {
       errors: convertZodErrors(validated.error),
-      data: unvalidatedData,
+      data: unvalidatedData as unknown as Deal,
     }
   }
 
