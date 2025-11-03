@@ -12,7 +12,7 @@ function DealForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<Deal>({
+  } = useForm({
     resolver: zodResolver(dealSchema),
     defaultValues: { name: '', link: '', couponCode: '', discount: 10 },
     mode: 'onBlur',
